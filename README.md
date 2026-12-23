@@ -16,6 +16,28 @@ correcting the ~4–5 ms clock offset), jitter < 1 ms; it was ~150 ms before opt
 `recv` sends `AUTH_OK` only after starting `paplay`, so no audio backlog forms at session
 start. Adjust the volume on the speakers PC (e.g. `pactl set-sink-volume @DEFAULT_SINK@ 80%`).
 
+## Audio requirements
+
+No physical sound card is needed on **both** PCs: each PC only needs a running
+PipeWire/PulseAudio daemon with at least one sink (output device).
+
+- **Source PC:** any sink works, including the virtual `auto_null` sink — no speakers or
+  sound card required. AudioLink captures `<default sink>.monitor`, i.e. everything the
+  system plays into that sink. No microphone is needed.
+- **Speaker PC:** needs an output device connected to the speakers (USB DAC, onboard,
+  HDMI or Bluetooth). No microphone is needed.
+
+If the source PC has no sink at all, create a virtual one before running `audiolink setup`:
+
+```bash
+pactl load-module module-null-sink sink_name=audiolink_null
+pactl set-default-sink audiolink_null
+```
+
+When the source's default sink changes, capture follows it automatically; to pin a specific
+monitor, set `monitor=<name>.monitor` in `~/.config/audiolink/config.toml` or pass
+`audiolink send --monitor <name>.monitor`.
+
 ## Setup for another person (guided)
 
 No need to edit systemd units, IP addresses or token files by hand. On the PC with the

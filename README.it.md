@@ -20,6 +20,28 @@ quindi non si forma arretrato all'avvio. Il volume si regola sulle casse del PC 
 L'interfaccia dell'app (help, prompt, log ed errori) è in **inglese**; questa guida è
 disponibile anche in inglese in `README.md`.
 
+## Requisiti audio
+
+**Non serve una scheda audio fisica su entrambi i PC**: su ciascuna macchina basta che
+PipeWire/PulseAudio sia attivo e che esista almeno un sink (dispositivo di uscita), anche virtuale.
+
+- **PC sorgente:** va bene qualunque sink, incluso il sink nullo `auto_null` (nessuna cassa
+  né scheda audio fisica necessaria). AudioLink cattura `<default sink>.monitor`, cioè tutto
+  l'audio che il sistema invia a quel sink. Non serve microfono.
+- **PC con le casse:** serve un dispositivo di uscita collegato alle casse (USB, scheda
+  interna, HDMI o Bluetooth). Non serve microfono.
+
+Se sul PC sorgente non esiste proprio alcun sink, creane uno virtuale prima di `audiolink setup`:
+
+```bash
+pactl load-module module-null-sink sink_name=audiolink_null
+pactl set-default-sink audiolink_null
+```
+
+Se il sink predefinito del sorgente cambia, la cattura lo segue automaticamente; per fissare
+un monitor specifico imposta `monitor=<nome>.monitor` in `~/.config/audiolink/config.toml`
+oppure passa `audiolink send --monitor <nome>.monitor`.
+
 ## Configurazione per un'altra persona (guidata)
 
 Non serve modificare a mano unit systemd, IP o file del token. Sul PC con le casse:
