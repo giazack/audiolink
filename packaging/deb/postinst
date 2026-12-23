@@ -1,0 +1,3 @@
+#!/bin/sh
+set -e
+echo "AudioLink installed. Run 'audiolink setup' on both PCs to pair them and enable autostart."
