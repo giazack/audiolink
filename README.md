@@ -100,6 +100,22 @@ audiolink recv --sink alsa_output.usb-... --listen 127.0.0.1:47830
 To rotate the token: stop both services, run `audiolink token generate --force` on the speaker PC,
 copy the file to the source PC with permissions 600, then restart the services.
 
+## Install from the .deb package (Debian/Ubuntu)
+
+Download the ready-made package from the [v0.1.0 release](https://github.com/giazack/audiolink/releases/tag/v0.1.0)
+(verify it with `SHA256SUMS` from the same release):
+
+```bash
+wget https://github.com/giazack/audiolink/releases/download/v0.1.0/audiolink_0.1.0-1_amd64.deb
+wget https://github.com/giazack/audiolink/releases/download/v0.1.0/SHA256SUMS
+sha256sum -c SHA256SUMS
+sudo dpkg -i audiolink_0.1.0-1_amd64.deb
+```
+
+This installs `/usr/bin/audiolink`, the systemd user units and the docs; `pulseaudio-utils`
+(`pactl`, `parec`, `paplay`) is pulled in as a dependency. Then run `audiolink setup` on
+both PCs to pair them and enable autostart at boot.
+
 ## Building (Rust, on a machine with cargo)
 
 ```bash

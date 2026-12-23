@@ -103,6 +103,22 @@ audiolink recv --sink alsa_output.usb-... --listen 127.0.0.1:47830
 Per cambiare token: fermare i due servizi, `audiolink token generate --force` sul PC con le casse,
 copiare il file su quello sorgente con permessi 600, riavviare i servizi.
 
+## Installazione dal pacchetto .deb (Debian/Ubuntu)
+
+Scarica il pacchetto già pronto dalla [release v0.1.0](https://github.com/giazack/audiolink/releases/tag/v0.1.0)
+(verificandolo con `SHA256SUMS` della stessa release):
+
+```bash
+wget https://github.com/giazack/audiolink/releases/download/v0.1.0/audiolink_0.1.0-1_amd64.deb
+wget https://github.com/giazack/audiolink/releases/download/v0.1.0/SHA256SUMS
+sha256sum -c SHA256SUMS
+sudo dpkg -i audiolink_0.1.0-1_amd64.deb
+```
+
+Il pacchetto installa `/usr/bin/audiolink`, le unit systemd utente e la documentazione;
+`pulseaudio-utils` (`pactl`, `parec`, `paplay`) viene installato come dipendenza. Poi esegui
+`audiolink setup` su entrambi i PC per abbinarli e abilitare l'avvio al boot.
+
 ## Compilazione (Rust, con cargo)
 
 ```bash
